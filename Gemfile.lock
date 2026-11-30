@@ -46,7 +46,7 @@ GEM
     prettyprint (0.2.0)
     prism (2.1.0)
     public_suffix (7.0.5)
-    rack (3.2.8)
+    rack (3.2.9)
     rake (13.4.2)
     rbs (4.2.0)
       logger
