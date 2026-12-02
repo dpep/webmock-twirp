@@ -80,9 +80,9 @@ GEM
       google-protobuf (>= 3.25, < 5.a)
       rack (>= 2.2.3)
     uri (1.1.1)
-    webmock (3.35.0)
+    webmock (4.0.0)
       addressable (>= 2.8.0)
-      crack (>= 0.3.2)
+      crack (>= 0.4.6)
       hashdiff (>= 0.4.0, < 2.0.0)
     webrick (1.9.2)
 
