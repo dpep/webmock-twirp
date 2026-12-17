@@ -47,6 +47,15 @@ describe WebMock::Twirp::RequestSignature do
     it { is_expected.to eq(twirp_request) }
   end
 
+  describe "#dup" do
+    it "keeps the Twirp extension on a copied Twirp request" do
+      copy = request.dup
+
+      expect(copy).to be_a(described_class)
+      expect(copy.twirp_request).to eq(twirp_request)
+    end
+  end
+
   describe "#to_s" do
     subject { request.to_s }
     # Twirp EchoClient(http://localhost/twirp/Echo/Echo).echo(msg: "woof")
