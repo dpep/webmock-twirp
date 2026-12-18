@@ -1,3 +1,5 @@
+using WebMock::Twirp::Refinements
+
 module WebMock
   module Twirp
     module NetConnectNotAllowedError
@@ -25,7 +27,7 @@ module WebMock
   class NetConnectNotAllowedError
     def self.new(request_signature)
       allocate.tap do |instance|
-        if request_signature.is_a?(WebMock::Twirp::RequestSignature)
+        if request_signature.proto_headers?
           instance.extend(WebMock::Twirp::NetConnectNotAllowedError)
         end
 

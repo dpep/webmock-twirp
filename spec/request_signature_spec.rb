@@ -5,25 +5,18 @@ describe WebMock::Twirp::RequestSignature do
     capture_request { client.echo(twirp_request) }
   end
 
-  describe ".new" do
-    context "with a Twirp request" do
-      subject { capture_request { client.echo(twirp_request) } }
-
-      it { is_expected.to be_a(WebMock::RequestSignature) }
-
-      it "hijacks .new to create a subclass instance" do
-        is_expected.to be_a(described_class)
-      end
+  context "with a standard request" do
+    subject(:request) do
+      capture_request { Faraday.get("http://example.com") }
     end
 
-    context "with a standard request" do
-      subject do
-        capture_request { Faraday.get('http://example.com') }
-      end
-
-      it { is_expected.to be_a(WebMock::RequestSignature) }
-      it { is_expected.not_to be_a(described_class) }
+    it "has no Twirp details" do
+      expect(request.twirp_client).to be_nil
+      expect(request.twirp_rpc).to be_nil
+      expect(request.twirp_request).to be_nil
     end
+
+    it { expect(request.to_s).to start_with("GET http://example.com/ with headers") }
   end
 
   describe "#twirp_client" do
@@ -51,7 +44,6 @@ describe WebMock::Twirp::RequestSignature do
     subject(:copy) { request.dup }
 
     it "keeps the Twirp extension" do
-      expect(copy).to be_a(described_class)
       expect(copy.twirp_request).to eq(twirp_request)
     end
   end
@@ -60,7 +52,6 @@ describe WebMock::Twirp::RequestSignature do
     subject(:copy) { request.clone }
 
     it "keeps the Twirp extension" do
-      expect(copy).to be_a(described_class)
       expect(copy.twirp_request).to eq(twirp_request)
     end
   end

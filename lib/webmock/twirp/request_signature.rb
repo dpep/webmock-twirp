@@ -4,6 +4,8 @@ module WebMock
   module Twirp
     module RequestSignature
       def twirp_client
+        return unless proto_headers?
+
         @twirp_client ||= begin
           service_full_name, rpc_name = uri.path.split("/").last(2)
 
@@ -40,21 +42,8 @@ module WebMock
 
         string
       end
-
-      # WebMock (>= 3.37) copies signatures with #dup, which drops modules added via #extend
-      def dup
-        super.extend(WebMock::Twirp::RequestSignature)
-      end
     end
   end
 end
 
-module WebMock
-  class RequestSignature
-    def self.new(...)
-      super(...).tap do |instance|
-        instance.extend(WebMock::Twirp::RequestSignature) if instance.proto_headers?
-      end
-    end
-  end
-end
+WebMock::RequestSignature.prepend(WebMock::Twirp::RequestSignature)
