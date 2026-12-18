@@ -1,4 +1,4 @@
-## Unreleased
+###  0.6.3  (2026-12-17)
 - Fix `have_requested`, `have_been_requested` and `make_twirp_request` on Twirp stubs with webmock 3.37 or newer (#130, thanks @aarongough).
 
 ###  0.6.2  (2026-11-09)
