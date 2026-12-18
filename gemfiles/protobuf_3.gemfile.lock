@@ -1,7 +1,7 @@
 PATH
   remote: ..
   specs:
-    webmock-twirp (0.6.3)
+    webmock-twirp (0.6.4)
       hashdiff
       twirp (>= 1)
       webmock (>= 3)

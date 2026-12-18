@@ -1,7 +1,7 @@
 PATH
   remote: ..
   specs:
-    webmock-twirp (0.6.3)
+    webmock-twirp (0.6.4)
       hashdiff
       twirp (>= 1)
       webmock (>= 3)
@@ -140,7 +140,7 @@ CHECKSUMS
   twirp (1.13.1) sha256=ef38fc8dfa9f3e922dec2c594772ac1d3577a1d1812fae4deebf7c2c34fb7f4e
   uri (1.1.4) sha256=06e7fcaad4d0798128e6e083cd41f73fcfcc2e287b69bbcdabd8a61b01dc5099
   webmock (3.42.0) sha256=5479f4613b184727767b0b35e4d490b09de85caa4e04d7e5f7256917514877e2
-  webmock-twirp (0.6.3)
+  webmock-twirp (0.6.4)
   webrick (1.9.2) sha256=beb4a15fc474defed24a3bda4ffd88a490d517c9e4e6118c3edce59e45864131
 
 BUNDLED WITH
