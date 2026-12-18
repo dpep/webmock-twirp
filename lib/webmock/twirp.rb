@@ -1,4 +1,5 @@
 require "google/protobuf"
+require "hashdiff"
 require "twirp"
 require "webmock"
 require "webmock/twirp/error"
