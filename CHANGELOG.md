@@ -1,4 +1,4 @@
-## Unreleased
+###  0.6.4  (2026-12-17)
 - Support webmock 4 and 5: unregistered Twirp requests show a body diff again.
 
 ###  0.6.3  (2026-12-17)
