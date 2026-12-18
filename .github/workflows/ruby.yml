@@ -13,12 +13,16 @@ jobs:
       fail-fast: false
       matrix:
         ruby-version: [ "4.0", "3.4", "3.3" ]
-        protobuf: [ "3", "4" ]
+        gemfile: [ "Gemfile" ]
+        # older dependencies, paired with the oldest supported Ruby
+        include:
+          - { ruby-version: "3.3", gemfile: "gemfiles/protobuf_3.gemfile", label: ", protobuf 3" }
+          - { ruby-version: "3.3", gemfile: "gemfiles/webmock_3.gemfile", label: ", webmock 3" }
 
-    name: Ruby ${{ matrix.ruby-version }}${{ matrix.protobuf == '3' && ', protobuf 3' || '' }}
+    name: Ruby ${{ matrix.ruby-version }}${{ matrix.label }}
 
     env:
-      BUNDLE_GEMFILE: ${{ matrix.protobuf == '3' && 'gemfiles/protobuf_3.gemfile' || 'Gemfile' }}
+      BUNDLE_GEMFILE: ${{ matrix.gemfile }}
 
     steps:
       - name: clone ${{ github.repository }}
