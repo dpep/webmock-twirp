@@ -18,6 +18,7 @@ jobs:
         include:
           - { ruby-version: "3.3", gemfile: "gemfiles/protobuf_3.gemfile", label: ", protobuf 3" }
           - { ruby-version: "3.3", gemfile: "gemfiles/webmock_3.gemfile", label: ", webmock 3" }
+          - { ruby-version: "3.3", gemfile: "gemfiles/webmock_4.gemfile", label: ", webmock 4" }
 
     name: Ruby ${{ matrix.ruby-version }}${{ matrix.label }}
 

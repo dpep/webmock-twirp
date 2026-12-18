@@ -44,4 +44,15 @@ describe WebMock::Twirp::RequestBodyDiff do
       it { is_expected.to eq [ "~", "msg", "bye", "Hi" ] }
     end
   end
+
+  context "with an unregistered request" do
+    before { stub_twirp_request.with(msg: "Hi") }
+
+    it "shows the body diff" do
+      expect { client.echo(msg: "bye") }.to raise_error(
+        WebMock::NetConnectNotAllowedError,
+        /Body diff:\n \[\["~", "msg", "bye", "Hi"\]\]/,
+      )
+    end
+  end
 end
