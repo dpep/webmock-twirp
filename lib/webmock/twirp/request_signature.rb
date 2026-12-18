@@ -41,11 +41,7 @@ module WebMock
         string
       end
 
-      # WebMock keeps a registry with one object for every request made, and
-      # as of `3.37.0` it uses `#dup` to create a copy of the request, rather
-      # than referencing the original object. `#dup` does not copy modules
-      # added with `#extend`, so we need to re-extend the copy with
-      # `WebMock::Twirp::RequestSignature` whenever `#dup` is called.
+      # WebMock (>= 3.37) copies signatures with #dup, which drops modules added via #extend
       def dup
         super.extend(WebMock::Twirp::RequestSignature)
       end
