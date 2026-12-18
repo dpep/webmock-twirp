@@ -48,9 +48,18 @@ describe WebMock::Twirp::RequestSignature do
   end
 
   describe "#dup" do
-    it "keeps the Twirp extension on a copied Twirp request" do
-      copy = request.dup
+    subject(:copy) { request.dup }
 
+    it "keeps the Twirp extension" do
+      expect(copy).to be_a(described_class)
+      expect(copy.twirp_request).to eq(twirp_request)
+    end
+  end
+
+  describe "#clone" do
+    subject(:copy) { request.clone }
+
+    it "keeps the Twirp extension" do
       expect(copy).to be_a(described_class)
       expect(copy.twirp_request).to eq(twirp_request)
     end
