@@ -24,6 +24,16 @@ module WebMock
 
         string << ".to_return(...)"
       end
+
+      private
+
+      # WebMock >= 4 only diffs JSON and text bodies
+      def add_body_diff(stub, text)
+        return super unless stub.is_a?(WebMock::Twirp::RequestStub)
+
+        diff = WebMock::RequestBodyDiff.new(@request_signature, stub).body_diff
+        text << "\n\nBody diff:\n #{diff.pretty_inspect}" unless diff.empty?
+      end
     end
   end
 end

@@ -3,23 +3,15 @@ using WebMock::Twirp::Refinements
 module WebMock
   module Twirp
     module RequestBodyDiff
+      def body_diff
+        attrs = request_stub.with_attrs
+        request = request_signature.twirp_request
+        return {} unless attrs && !attrs.is_a?(Proc) && request
 
-      private
-
-      def request_signature_diffable?
-        !!request_signature.twirp_request
-      end
-
-      def request_stub_diffable?
-        !!request_stub.with_attrs && !request_stub.with_attrs.is_a?(Proc)
-      end
-
-      def request_signature_body_hash
-        request_signature.twirp_request.normalized_hash
-      end
-
-      def request_stub_body_hash
-        request_stub.with_attrs
+        Hashdiff.diff(request.normalized_hash, attrs) do |_path, actual, expected|
+          # a regexp that matches is not a difference
+          true if expected.is_a?(Regexp) && actual.is_a?(String) && expected.match?(actual)
+        end
       end
     end
   end
