@@ -21,6 +21,20 @@ describe WebMock::Twirp::RequestBodyDiff do
       it { is_expected.to eq [ "~", "msg", "bye", "Hi" ] }
     end
 
+    context "when a regexp matches the attribute" do
+      let(:req_attrs) { { msg: "Hi" } }
+      let(:twirp_stub) { stub_twirp_request.with(msg: /^H/) }
+
+      it { is_expected.to be_nil }
+    end
+
+    context "when a regexp does not match the attribute" do
+      let(:req_attrs) { { msg: "bye" } }
+      let(:twirp_stub) { stub_twirp_request.with(msg: /^H/) }
+
+      it { is_expected.to eq [ "~", "msg", "bye", /^H/ ] }
+    end
+
     context "when request is a proto and missing an attribute" do
       let(:req_attrs) { EchoRequest.new }
       let(:twirp_stub) { stub_twirp_request.with(msg: "Hi") }
